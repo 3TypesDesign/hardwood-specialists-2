@@ -24,8 +24,14 @@ Exported from a Claude Design canvas; no build step, no framework. Open `index.h
 - `assets/js/site.js` — mobile menu, header solid-on-scroll, hero spatial scene, gallery ENDLESS inline slider (full-width centre-snap track `#gal-track`; JS clones the 19 slides before + after and, once scrolling settles on a clone, jumps one set width back to the matching real slide; the centred photo is full size and the rest scale to 0.8 + fade via a `--f` 0..1 var set on scroll; swipe, mouse drag, click a side photo, arrows, keyboard, counter + progress bar; no popup), swipe lightbox (showroom photos only now), form submit.
 - `assets/images/*.webp` — images used by the site. `assets/images/originals/*.jpg` — source JPGs (not referenced; keep for re-exports).
 - `404.html` (branded, noindex), `_headers` (Netlify: security headers, long cache for images, noindex on originals/notes).
-- `assets/images/logo.png` (512×512, from favicon.svg; used as schema `logo`). JSON-LD is an `@graph`: business `#business` + `WebSite` `#website`.
-- `robots.txt`, `sitemap.xml` (includes image entries), `llms.txt`, `_redirects` (Netlify 301s from old site URLs; also returns 404 for /CLAUDE.md and /README.md), `favicon.svg`, `apple-touch-icon.png`, `assets/images/og-image.jpg`.
+- `assets/images/logo.png` (1280×413, full client logo on white; used as schema `logo`). JSON-LD is an `@graph`: business `#business` + `WebSite` `#website`.
+- `robots.txt`, `sitemap.xml` (includes image entries), `llms.txt`, `_redirects` (Netlify 301s from old site URLs; also returns 404 for /CLAUDE.md and /README.md), `favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `assets/images/og-image.jpg`.
+
+## Logo (proposal 2)
+Client logo `assets/images/hardwood-specialists-logo.webp` (720x200, from Images/logoharwoodspecialist.png: gold parquet mark +
+magenta wordmark) in the header (`.hs-brand`, "St. Petersburg · Florida" centred underneath) and in the footer (56px tall).
+Icons come from the gold parquet mark of that logo: favicon.ico (16/32/48), favicon-32.png + favicon-192.png (linked in <head>; favicon.svg removed),
+apple-touch-icon.png (180, opaque). Schema `logo` = assets/images/logo.png, the full logo on white, 1280x413.
 
 ## Brands strip (proposal 2)
 Right under the hero: `#brands` endless logo ticker (pure CSS, two identical `<ul>` sets, track slides -50%, pauses on hover,
