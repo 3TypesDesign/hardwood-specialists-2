@@ -1,0 +1,101 @@
+:root{--ac:#c9a86a;--ac-rgb:201,168,106;--ac-hi:#e2c891;--ac-hi-rgb:226,200,145;--ac-ink:#090b0d;--ac-dk:#c9a86a;--ac-dk-rgb:201,168,106;--fd:'Hanken Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif;--fdw:600;--fdt:-0.025em;--hfg:#f2efe8;--hfg-rgb:242,239,232;--hac:var(--ac)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:#c9a86a;color:#090b0d;padding:10px 16px;font-weight:700}
+.skip-link:focus{left:12px;top:12px}
+[hidden]{display:none !important}
+.hs-more{display:none}
+.hs-gallery-all .hs-more{display:block}
+body{margin:0;background:#ffffff}
+a{color:#7a5d26}a:hover{color:#0a0c0e}
+*{box-sizing:border-box}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.hs-navlink{color:rgba(10,12,14,0.72);text-decoration:none;transition:color 180ms ease}
+.hs-navlink:hover{color:#0a0c0e}
+.hs-btn-gold{transition:transform 180ms ease,box-shadow 300ms ease,background 180ms ease}
+.hs-btn-gold:hover{color:#ffffff;background:#2a2622 !important;transform:translateY(-1px);box-shadow:0 10px 28px -10px rgba(10,12,14,0.55)}
+.hs-btn-ghost{transition:border-color 180ms ease,background 180ms ease}
+.hs-btn-ghost:hover{color:#f2efe8;border-color:rgba(242,239,232,0.62);background:rgba(242,239,232,0.06)}
+.hs-btn-ghost-ink:hover{color:#0a0c0e;border-color:rgba(10,12,14,0.7);background:rgba(10,12,14,0.04)}
+.hs-card{transition:border-color 300ms ease,transform 300ms ease}
+.hs-card:hover{border-color:rgba(var(--ac-rgb),0.55);transform:translateY(-2px)}
+.hs-gal-item img{transition:transform 450ms ease}
+.hs-gal-item:hover img{transform:scale(1.035)}
+.hs-gal-item:hover{border-color:rgba(var(--ac-rgb),0.55)}
+.hs-head{background:rgba(255,255,255,0.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(10,12,14,0);transition:background 400ms ease,border-color 400ms ease,backdrop-filter 400ms ease}
+.hs-head-solid{background:rgba(255,255,255,0.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(10,12,14,0.1);transition:background 400ms ease,border-color 400ms ease}
+@media (max-width: 1100px){.hs-svc-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media (max-width: 600px){.hs-svc-grid{gap:12px !important}.hs-svc-card{padding:18px 14px !important;gap:10px !important}.hs-svc-img{margin:-18px -14px 4px !important}.hs-svc-card h3{font-size:16px !important;line-height:1.25}.hs-svc-card p{font-size:13px !important;line-height:1.5}.hs-svc-card a{font-size:13px !important}}
+.hs-lb-track{scrollbar-width:none;-ms-overflow-style:none}
+.hs-lb-track::-webkit-scrollbar{display:none}
+.hs-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50px;border:1px solid rgba(242,239,232,0.3);background:rgba(10,12,14,0.55);color:#f2efe8;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.hs-lb-nav:disabled{opacity:0.25;cursor:default}
+.hs-lb-hint{display:none}
+@media (hover: none) and (pointer: coarse){.hs-lb-nav{display:none}.hs-lb-hint{display:block}}
+.hs-zoom-btn{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.hs-zoom-btn img{transition:transform 450ms ease}
+.hs-zoom-btn:hover img{transform:scale(1.035)}
+.hs-menu-btn{display:none}
+.hs-marquee{display:flex;width:max-content;animation:hs-scroll 20s linear infinite}
+@keyframes hs-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.hs-marquee{animation:none}.hs-card,.hs-btn-gold{transition:none}}
+@media (max-width: 1040px){.hs-navlinks,.hs-header-phone{display:none !important}.hs-menu-btn{display:inline-flex !important}}
+@media (max-width: 860px){.hs-show-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:200px !important}.hs-show-a{grid-column:span 2 !important}.hs-show-b{grid-column:span 1 !important}}
+@media (max-width: 720px){.hs-topbar-mid,.hs-header-cta{display:none !important}}
+.hs-wrapfix{min-width:0;overflow-wrap:anywhere}
+input::placeholder,textarea::placeholder{color:rgba(10,12,14,0.5)}
+
+/* Hero: spatial scene — WebGL depth parallax over the static photo (canvas fades in once ready) */
+.hs-hero-3d{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 600ms ease}
+.hs-hero-3d.is-on{opacity:1}
+
+/* Brands: endless logo ticker under the hero (two identical sets, the track slides by -50%) */
+.hs-brands{background:#ffffff;padding:36px 0 40px;border-bottom:1px solid rgba(10,12,14,.08)}
+.hs-brands-label{margin:0 0 24px;padding:0 24px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#7a5d26}
+.hs-logos{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.hs-logos-track{display:flex;width:max-content;animation:hs-logos 34s linear infinite}
+.hs-logos:hover .hs-logos-track{animation-play-state:paused}
+.hs-logos-set{display:flex;align-items:center;margin:0;padding:0;list-style:none}
+.hs-logos-set li{flex:none;display:flex;align-items:center;justify-content:center;height:56px;padding:0 clamp(32px,5vw,64px)}
+.hs-logos-set img{display:block;width:auto;opacity:.75;transition:opacity 200ms ease}
+.hs-logos-set li:hover img{opacity:1}
+@keyframes hs-logos{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:600px){.hs-brands{padding:28px 0 32px}.hs-logos-set img{transform:scale(.82)}.hs-logos-track{animation-duration:26s}}
+@media (prefers-reduced-motion: reduce){.hs-logos-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.hs-logos-set[aria-hidden]{display:none}.hs-logos-set{flex-wrap:wrap;justify-content:center}.hs-logos{-webkit-mask-image:none;mask-image:none}}
+
+/* Gallery: inline slider */
+.hs-slider-ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px}
+.hs-slider-count{min-width:72px;text-align:center;font-size:14px;letter-spacing:.08em;color:rgba(10,12,14,.55);font-variant-numeric:tabular-nums}
+.hs-slider-count b{color:#0a0c0e;font-weight:700}
+.hs-slider-btn{width:52px;height:52px;border-radius:50px;border:1px solid rgba(10,12,14,.25);background:transparent;color:#0a0c0e;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 180ms ease,color 180ms ease,border-color 180ms ease,opacity 180ms ease}
+.hs-slider-btn:hover:not(:disabled){background:#0a0c0e;border-color:#0a0c0e;color:#fff}
+.hs-slider-btn:disabled{opacity:.3;cursor:default}
+.hs-slider{margin-top:48px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+/* full-width endless track (cloned sets before/after, see site.js) */
+.hs-slider-track{display:flex;align-items:center;gap:8px;margin:0;padding:12px 0;list-style:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none}
+.hs-slider-track::-webkit-scrollbar{display:none}
+.hs-slider-track:focus-visible{outline:2px solid #7a5d26;outline-offset:-2px}
+.hs-slider-track.is-dragging{cursor:grabbing;scroll-snap-type:none}
+.hs-slider-track.is-jumping{scroll-snap-type:none;scroll-behavior:auto}
+.hs-slide{flex:0 0 auto;scroll-snap-align:center}
+/* --f (0..1) = how close the slide is to the centre, set on scroll by JS: the centred photo is full size, the rest shrink and fade */
+.hs-slide figure{margin:0;--f:0;transform:scale(calc(.8 + .2 * var(--f)));transform-origin:50% 50%;opacity:calc(.5 + .5 * var(--f));will-change:transform}
+.hs-slide img{display:block;height:clamp(320px,62vh,600px);width:auto;max-width:min(84vw,920px);object-fit:cover;border-radius:4px;background:#eeeeee;-webkit-user-drag:none;pointer-events:none;box-shadow:0 30px 60px -30px rgba(10,12,14,calc(.55 * var(--f)))}
+.hs-slide figcaption{display:flex;align-items:baseline;gap:12px;margin-top:14px;font-size:15px;color:#0a0c0e;opacity:var(--f)}
+.hs-slide-num{font-size:12px;font-weight:700;letter-spacing:.12em;color:#7a5d26}
+.hs-slider-progress{position:relative;height:2px;margin:28px auto 0;width:calc(100% - 48px);max-width:1232px;background:rgba(10,12,14,.1)}
+.hs-slider-progress span{position:absolute;left:0;top:0;bottom:0;width:5%;background:#0a0c0e;transition:width 120ms linear}
+@media (max-width:600px){.hs-slider-ctrl .hs-slider-btn{width:44px;height:44px}.hs-slide img{height:clamp(260px,52vh,440px);max-width:80vw}.hs-slider-track{gap:0}}
+@media (prefers-reduced-motion: reduce){.hs-slider-progress span,.hs-slider-btn{transition:none}}
+
+/* Contact: storefront photo with a Google Maps thumbnail (bottom-left) as the "Get Directions" button */
+.hs-map-thumb{position:absolute;left:16px;bottom:16px;width:176px;height:124px;border-radius:6px;overflow:hidden;border:2px solid #ffffff;background:#e8e4dc;box-shadow:0 10px 28px -6px rgba(0,0,0,0.6);transition:transform 200ms ease,box-shadow 300ms ease;z-index:1}
+.hs-map-thumb-map{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+/* Render the embed large, scale it down and centre it: shows the pin, crops Google's place card and UI */
+.hs-map-thumb-map iframe{position:absolute;left:50%;top:50%;width:800px;height:560px;border:0;transform:translate(-50%,-50%) scale(0.45);transform-origin:50% 50%}
+.hs-map-thumb-link{position:absolute;inset:0;display:flex;align-items:flex-end;text-decoration:none}
+.hs-map-thumb-label{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:7px 8px;background:#ffffff;color:#0a0c0e;font-size:13px;font-weight:700;letter-spacing:.01em}
+.hs-map-thumb:hover{transform:translateY(-2px);box-shadow:rgba(255,255,255,0.6) 0 0 0 1px,0 14px 34px -6px rgba(0,0,0,0.7)}
+.hs-map-thumb-link:focus-visible{outline:2px solid #f2efe8;outline-offset:2px}
+@media (max-width: 600px){.hs-map-thumb{left:10px;bottom:10px;width:132px;height:96px}.hs-map-thumb-label{font-size:12px;padding:6px}.hs-store-cap{padding:32px 12px 12px !important;font-size:12px !important}}
+@media (prefers-reduced-motion: reduce){.hs-map-thumb{transition:none}}
