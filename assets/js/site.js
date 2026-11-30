@@ -182,12 +182,12 @@
     }).catch(function () {});
   })();
 
-  /* ---------- Gallery: endless inline slider ----------
+  /* ---------- Endless inline sliders (Gallery #gal-*, Showroom #show-*) ----------
      The 19 real slides sit between a cloned set before and after them. Whenever scrolling settles on a clone,
      the track jumps (invisibly: same pixels) by one set width back to the matching real slide, so there is
      no first or last photo. The centred photo is full size; the rest scale/fade via --f (see site.css). */
-  (function () {
-    var track = document.getElementById('gal-track');
+  function initSlider(p) {
+    var track = document.getElementById(p + '-track');
     if (!track) { return; }
     var real = Array.prototype.slice.call(track.querySelectorAll('.hs-slide'));
     var n = real.length;
@@ -204,8 +204,8 @@
     track.insertBefore(before, real[0]);
     track.appendChild(after);
     var all = Array.prototype.slice.call(track.querySelectorAll('.hs-slide')); // 3n: clones | real | clones
-    var prev = document.getElementById('gal-prev'), next = document.getElementById('gal-next');
-    var count = document.getElementById('gal-count'), bar = document.getElementById('gal-bar');
+    var prev = document.getElementById(p + '-prev'), next = document.getElementById(p + '-next');
+    var count = document.getElementById(p + '-count'), bar = document.getElementById(p + '-bar');
     if (prev) { prev.disabled = false; }
     var pad = function (k) { return (k < 10 ? '0' : '') + k; };
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -290,7 +290,9 @@
     track.style.paddingLeft = track.style.paddingRight = '0px';
     center(n, false); // start on the first real photo, with clones on both sides
     update();
-  })();
+  }
+  initSlider('gal');
+  initSlider('show');
 
   /* ---------- Lightbox (swipe left/right, swipe down to close) ---------- */
   var DATA = window.HS_PHOTOS || { gal: [], show: [] };

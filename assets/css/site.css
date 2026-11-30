@@ -69,13 +69,14 @@ input::placeholder,textarea::placeholder{color:rgba(10,12,14,0.5)}
 @media (prefers-reduced-motion: reduce){.hs-logos-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.hs-logos-set[aria-hidden]{display:none}.hs-logos-set{flex-wrap:wrap;justify-content:center}.hs-logos{-webkit-mask-image:none;mask-image:none}}
 
 /* Gallery: inline slider */
-.hs-slider-ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px}
+/* arrows overlay the photos, vertically centred, one at each side */
+.hs-slider-ctrl{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,3vw,40px);pointer-events:none}
 .hs-slider-count{min-width:72px;text-align:center;font-size:14px;letter-spacing:.08em;color:rgba(10,12,14,.55);font-variant-numeric:tabular-nums}
 .hs-slider-count b{color:#0a0c0e;font-weight:700}
-.hs-slider-btn{width:52px;height:52px;border-radius:50px;border:1px solid rgba(10,12,14,.25);background:transparent;color:#0a0c0e;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 180ms ease,color 180ms ease,border-color 180ms ease,opacity 180ms ease}
+.hs-slider-btn{pointer-events:auto;width:56px;height:56px;border-radius:50px;border:1px solid rgba(10,12,14,.12);background:rgba(255,255,255,.92);box-shadow:0 8px 24px -8px rgba(10,12,14,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#0a0c0e;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 180ms ease,color 180ms ease,border-color 180ms ease,opacity 180ms ease}
 .hs-slider-btn:hover:not(:disabled){background:#0a0c0e;border-color:#0a0c0e;color:#fff}
 .hs-slider-btn:disabled{opacity:.3;cursor:default}
-.hs-slider{margin-top:48px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.hs-slider{position:relative;margin-top:48px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
 /* full-width endless track (cloned sets before/after, see site.js) */
 .hs-slider-track{display:flex;align-items:center;gap:8px;margin:0;padding:12px 0;list-style:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;-webkit-user-select:none;user-select:none}
 .hs-slider-track::-webkit-scrollbar{display:none}
