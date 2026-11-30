@@ -21,8 +21,8 @@ Exported from a Claude Design canvas; no build step, no framework. Open `index.h
   white translucent sticky header, text `#0a0c0e`, eyebrows/links/check icons in dark gold `#7a5d26` (light gold fails contrast on white).
   Top bar and stats band are white; action buttons (.hs-btn-gold, name kept) are BLACK #0a0c0e with white text;
   the Get Directions map label is white. Only the hero photo (light text), photo caption pills and the lightbox stay dark.
-- `assets/js/site.js` — mobile menu, header solid-on-scroll, hero spatial scene, gallery ENDLESS inline slider (full-width centre-snap track `#gal-track`; JS clones the 19 slides before + after and, once scrolling settles on a clone, jumps one set width back to the matching real slide; the centred photo is full size and the rest scale to 0.8 + fade via a `--f` 0..1 var set on scroll; swipe, mouse drag, click a side photo, arrows, keyboard, counter + progress bar; no popup), swipe lightbox (showroom photos only now), form submit.
-- `assets/images/*.webp` — images used by the site. `assets/images/originals/*.jpg` — source JPGs (not referenced; keep for re-exports).
+- `assets/js/site.js` — mobile menu, header solid-on-scroll, hero spatial scene, gallery ENDLESS inline slider (full-width centre-snap track `#gal-track`; JS clones the 19 slides before + after and, once scrolling settles on a clone, jumps one set width back to the matching real slide; the centred photo is full size and the rest scale to 0.8 + fade via a `--f` 0..1 var set on scroll; swipe, mouse drag, click a side photo, keyboard, and white round arrows overlaid at the vertical middle of the photos (no captions, counter or progress bar — removed at client request); no popup), Showroom uses the SAME endless slider (`initSlider('show')`, #show-track: Main showroom = the hero photo, Finish sample wall + 4 photos from Images/Nikon/hardwoodfloor*.jpg); the swipe lightbox code is now unused (no data-lb-set triggers left); form submit.
+- `assets/images/*.webp` — ALL site photos are WebP (only og-image.jpg for social sharing, logo.png for schema, the depth-map PNG and the icons are not). `assets/images/originals/*.jpg` — source JPGs (not referenced; keep for re-exports).
 - `404.html` (branded, noindex), `_headers` (Netlify: security headers, long cache for images, noindex on originals/notes).
 - `assets/images/logo.png` (1280×413, full client logo on white; used as schema `logo`). JSON-LD is an `@graph`: business `#business` + `WebSite` `#website`.
 - `robots.txt`, `sitemap.xml` (includes image entries), `llms.txt`, `_redirects` (Netlify 301s from old site URLs; also returns 404 for /CLAUDE.md and /README.md), `favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`, `assets/images/og-image.jpg`.
@@ -45,20 +45,20 @@ rendered at 800×560 and scaled 0.45 so only the pin area shows (Google's place 
 label. The thumbnail and the photo both link to Google Maps directions (`/maps/dir/?api=1&destination=…`).
 
 ## Hero (proposal 2)
-Static showroom photo (`assets/images/hero-showroom-hardwood-floor-st-petersburg-1200.jpg` / `-2400.jpg`, via srcset; exported to sRGB
-from the CMYK print file `Images/HARDWOODSPECIALISTS_300DPI.jpg`). No flat dark overlay — only the radial + top/bottom gradients.
+Static showroom photo (`assets/images/hero-showroom-hardwood-floor-st-petersburg-1200.webp` / `-2400.webp`, via srcset; exported to sRGB
+from the CMYK print file `Images/HARDWOODSPECIALISTS_300DPI.jpg`, WebP q80/82). The same two files are the first photo ("Main showroom") of the Showroom slider. No flat dark overlay — only the radial + top/bottom gradients.
 Spatial scene: `<canvas id="hero-3d">` over the photo; `site.js` renders a WebGL layered depth-parallax ("3D photo"):
 pointer-driven on desktop, automatic drift on touch / when the mouse is idle 3s; paused off-screen; skipped with reduced motion or
 no WebGL (the <img> stays as fallback). Strength 0.05 (0.06 under 700px), canvas DPR capped at 1.5.
 Three layers sorted by distance, each ray-marched; where a layer is torn open at an object edge (>2x stretch) the next one shows:
   1. the photo — depth in R of `hero-showroom-depth.png`
-  2. `hero-showroom-mid.jpg` — near furniture (sofa, armchair, table + flowers, chest) removed + LaMa-inpainted — depth in G
-  3. `hero-showroom-bg.jpg` — pillars / stands / crate removed too — depth in B
+  2. `hero-showroom-mid.webp` — near furniture (sofa, armchair, table + flowers, chest) removed + LaMa-inpainted — depth in G
+  3. `hero-showroom-bg.webp` — pillars / stands / crate removed too — depth in B
 Regenerate (only if the hero photo changes; needs onnxruntime<1.20, numpy, pillow, opencv-python-headless + models
 huggingface.co/onnx-community/depth-anything-v2-small and huggingface.co/Carve/LaMa-ONNX):
   `python tools/ai_depth.py depth_model.onnx assets/images/hero-showroom-hardwood-floor-st-petersburg-2400.jpg depth_raw.png /tmp/unused.png`
   `python tools/spatial_layers.py assets/images/hero-showroom-hardwood-floor-st-petersburg-2400.jpg depth_raw.png lama_fp32.onnx assets/images`
-`spatial_layers.py` has hand-marked boxes for THIS photo (NEAR_BOX, MID_BOXES, FLOWER_BOX) — redo them for a new photo.
+`spatial_layers.py` writes the plates as .jpg — convert them to .webp (q84) for the site. It has hand-marked boxes for THIS photo (NEAR_BOX, MID_BOXES, FLOWER_BOX) — redo them for a new photo.
 Bump the `?v=N` on data-depth / data-mid / data-bg when those files change (images are cached immutable).
 The 5s blur was removed at the client's request (no blur on the photo).
 Copy: eyebrow "Exotic & Native Hardwood"; H1 "Hardwood Flooring in St. Petersburg, crafted to outlast." (no subtitle).
